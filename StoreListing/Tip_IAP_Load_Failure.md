@@ -67,10 +67,36 @@ For **each** of the three Product IDs above:
    - Display Name: `Tip $0.99` / `Tip $2.99` / `Tip $5.99` and `打赏 $0.99` / `打赏 $2.99` / `打赏 $5.99`
    - Description EN: `Optional tip to support LightMeter development. Does not unlock features.`
    - Description ZH: `自愿打赏，支持测光表的持续开发。不会解锁任何功能。`
-6. [ ] Review screenshot optional; attach tip sheet screenshot if ASC asks.
+6. [ ] **审核信息 → 审核截图（必填才能「添加以供审核」）** — see §3.C.1 below.
 7. [ ] Save. Status should become **Ready to Submit** (准备提交) — not Missing Metadata.
 
 Full field copy: [`Tips_Product_Spec.md`](Tips_Product_Spec.md) §3.
+
+### C.1 Type check + review screenshot (ASC blocker)
+
+**Type (类型) — must be Consumable / 消耗型**
+
+| Expected | Why |
+|----------|-----|
+| **Consumable（消耗型）** | Tips are voluntary, no unlock, user may tip again |
+| Not Non-Consumable（非消耗型） | That is for one-time unlocks; wrong for tip jars |
+
+- Open each IAP → confirm type is **消耗型 / Consumable**. Type is set at creation and **cannot be changed**.
+- If you created **非消耗型** by mistake: do **not** keep using it. Create **new** Consumable products. Product IDs are permanent — if `…tip.tier1/2/3` are already burned on Non-Consumables, pick new IDs and update `TipStore` + `Configuration.storekit` (ask for a PR).
+- Blue note about “first IAP / first non-consumable must ship with an app version”: normal ASC copy. Even for **Consumables**, the **first** IAP still has to be attached on the **App version** page and submitted **with** that version (not alone). It does **not** mean tips should be Non-Consumable.
+
+**Screenshot to upload (审核截图)**
+
+Upload the **tip sheet UI** showing all three tiers + Confirm — same image is fine for tier1 / tier2 / tier3.
+
+| Use | Path / how |
+|-----|------------|
+| Design reference (OK for ASC review info) | `DesignOptions/tips-ui-02-tip-sheet.jpg` in the repo |
+| Better | Device screenshot of the live Tip sheet (EN or ZH), tiers visible, prices visible |
+
+Do **not** upload: App Icon alone, home metering UI only, or the thanks screen without the tier list.
+
+Where in ASC: IAP → **审核信息 (Review Information)** → **截图 (Screenshot)** → upload → Save → then **添加以供审核** unlocks (still attach IAPs on the app version before Submit).
 
 ### D. Attach IAPs to the version & sandbox test
 
