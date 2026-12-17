@@ -78,7 +78,7 @@ ZH: 自愿打赏，支持测光表的持续开发。不会解锁任何功能。
 
 **价格：** 在 ASC 为各商品选择对应价格等级（Price Tier 对应 $0.99 / $2.99 / $5.99）。其他店面由 Apple 自动换算（中国区显示约 ¥3 / ¥8 / ¥18，以 ASC 当时档位为准，勿手写写死人民币）。
 
-**审核截图：** 可选用打赏页截图；非必须每档一张。
+**审核截图（ASC 审核信息）：** 上传**打赏 Sheet**截图（三档 +「确定」可见）。三档可共用同一张。仓库参考图：`DesignOptions/tips-ui-02-tip-sheet.jpg`。缺截图时 ASC 会卡住「添加以供审核」。
 
 ### 3.3 能力开关
 - App 内购 Capability：Xcode → Signing & Capabilities → In-App Purchase  
