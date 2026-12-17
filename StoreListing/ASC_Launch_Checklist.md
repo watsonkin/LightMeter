@@ -75,6 +75,8 @@
 
 App 内已实现：[`../LightMeter/TipStore.swift`](../LightMeter/TipStore.swift)、左上角字标入口。本地可用 Scheme 里的 `Configuration.storekit` 测流程。
 
+若真机 / TestFlight 出现 **“Couldn’t load tip options.”**：先按 [`Tip_IAP_Load_Failure.md`](Tip_IAP_Load_Failure.md) 排查（通常是 Paid Apps 未生效或三档消耗型尚未在 ASC 创建/关联，而不是 Product ID 写错）。
+
 ---
 
 ## E. Build 上传与提审
