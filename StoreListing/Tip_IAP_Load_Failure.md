@@ -91,8 +91,9 @@ Upload the **tip sheet UI** showing all three tiers + Confirm — same image is 
 
 | Use | Path / how |
 |-----|------------|
-| Design reference (OK for ASC review info) | `DesignOptions/tips-ui-02-tip-sheet.jpg` in the repo |
-| Better | Device screenshot of the live Tip sheet (EN or ZH), tiers visible, prices visible |
+| **EN (prefer for ASC)** | Project store: `media/asc-iap-review-tip-sheet-en.jpg` (EV Measure tip sheet, three tiers + Confirm) |
+| ZH design reference | `DesignOptions/tips-ui-02-tip-sheet.jpg` in the repo |
+| Better still | Device screenshot of the live Tip sheet, tiers + prices visible |
 
 Do **not** upload: App Icon alone, home metering UI only, or the thanks screen without the tier list.
 
