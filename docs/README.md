@@ -1,4 +1,4 @@
-# LightMeter 支持站（GitHub Pages）
+# EV Measure 支持站（GitHub Pages）
 
 本目录是 App Store 用的**支持页**与**隐私政策**静态站。
 

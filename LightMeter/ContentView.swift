@@ -50,6 +50,17 @@ struct ContentView: View {
         ExposureMath.effectiveEV(measured: measuredEV, compensation: compensation)
     }
 
+    private var rangeMessage: LocalizedStringKey? {
+        switch ExposureMath.exposureLimit(ev100: effectiveEV, settings: settings, mode: priority) {
+        case .withinRange:
+            nil
+        case .tooDark:
+            "meter.range.too_dark"
+        case .tooBright:
+            "meter.range.too_bright"
+        }
+    }
+
     var body: some View {
         ZStack {
             Color(red: 0.08, green: 0.07, blue: 0.06).ignoresSafeArea()
@@ -68,6 +79,16 @@ struct ContentView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 Spacer(minLength: 0)
+                if let rangeMessage {
+                    Text(rangeMessage)
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .foregroundStyle(MeterTheme.danger)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity)
+                        .background(Color.black.opacity(0.55))
+                }
                 if meter.showsZoomControls {
                     zoomBar
                         .padding(.bottom, 10)

@@ -7,13 +7,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LightMeter"
+            "value" : "EV Measure"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "测光表"
+            "value" : "EV Measure"
           }
         }
       }
@@ -25,7 +25,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "LightMeter"
+            "value" : "EV Measure"
           }
         }
       }
@@ -36,13 +36,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LightMeter uses the camera to measure scene brightness and recommend exposure settings for your film camera."
+            "value" : "EV Measure uses the camera to measure scene brightness and recommend exposure settings for your film camera."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "测光表需要使用相机测量场景亮度，并为胶片相机推荐精确的曝光参数。"
+            "value" : "EV Measure 需要使用相机测量场景亮度，并为胶片相机推荐精确的曝光参数。"
           }
         }
       }

@@ -16,13 +16,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LightMeter"
+            "value" : "EV Measure"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "测光表"
+            "value" : "EV Measure"
           }
         }
       }
@@ -175,13 +175,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Up to ±2 stops · Effective EV = reading + compensation"
+            "value" : "Up to ±2 stops. + gives more exposure, − gives less."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最多 ±2 档 · 有效测光 = EV + 补偿"
+            "value" : "最多 ±2 档。+ 增加曝光，− 减少曝光。"
           }
         }
       }
@@ -284,6 +284,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择快门"
+          }
+        }
+      }
+    },
+    "meter.range.too_bright" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too bright for these settings. Showing the closest value."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "光线太亮，当前刻度不够。仍显示最接近的一档。"
+          }
+        }
+      }
+    },
+    "meter.range.too_dark" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too dark for these settings. Showing the closest value."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "光线太暗，当前刻度不够。仍显示最接近的一档。"
           }
         }
       }
@@ -430,13 +464,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Support 测光"
+            "value" : "Support EV Measure"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "支持测光"
+            "value" : "支持 EV Measure"
           }
         }
       }
@@ -498,13 +532,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thanks for supporting 测光"
+            "value" : "Thanks for supporting EV Measure"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "感谢支持“测光”APP"
+            "value" : "感谢支持 EV Measure"
           }
         }
       }
@@ -566,13 +600,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thank you for supporting LightMeter."
+            "value" : "Thank you for supporting EV Measure."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "感谢你对测光表的支持"
+            "value" : "感谢你对 EV Measure 的支持"
           }
         }
       }
