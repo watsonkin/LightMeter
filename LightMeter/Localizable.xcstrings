@@ -509,23 +509,6 @@
         }
       }
     },
-    "tip.footer" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Charged to your Apple ID."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "费用将记入你的 Apple ID 账户"
-          }
-        }
-      }
-    },
     "tip.headline" : {
       "extractionState" : "manual",
       "localizations" : {

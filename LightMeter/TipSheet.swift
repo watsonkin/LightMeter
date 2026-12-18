@@ -125,19 +125,12 @@ struct TipSheet: View {
             .buttonStyle(.plain)
             .disabled(!store.canConfirm)
 
-            Text("tip.footer")
-                .font(.system(size: 12, weight: .medium, design: .rounded))
-                .foregroundStyle(MeterTheme.muted.opacity(0.85))
-                .frame(maxWidth: .infinity)
-                .multilineTextAlignment(.center)
-                .padding(.top, 14)
-
             Text(appVersionLabel)
                 .font(.system(size: 12, weight: .medium, design: .rounded))
                 .foregroundStyle(MeterTheme.muted.opacity(0.62))
                 .frame(maxWidth: .infinity)
                 .multilineTextAlignment(.center)
-                .padding(.top, 8)
+                .padding(.top, 14)
         }
         .padding(.horizontal, 22)
         .padding(.top, 8)
