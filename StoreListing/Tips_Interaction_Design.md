@@ -63,7 +63,7 @@
    - 轻点档位 = 改选中，**不**触发支付  
 
 5. **主按钮：** 「确定」——仅此时按选中档位发起 IAP  
-6. **页脚：** 费用将记入你的 Apple ID 账户  
+6. **版本号：** 主按钮下方居中显示当前版本  
 7. **关闭：** 导航栏取消 / 下拉关闭  
 
 **交互：**
@@ -113,7 +113,6 @@ ready（默认 selected = tier2）
 | tier2 | 拜谢（默认选中） | Grateful (default) |
 | tier3 | 跪谢 | Deeply grateful |
 | 主按钮 | 确定 | Confirm |
-| 页脚 | 费用将记入你的 Apple ID 账户。 | Charged to your Apple ID. |
 | 成功 | 谢谢支持！ | Thank you for your support! |
 | 完成 | 完成 | Done |
 

@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 import StoreKit
 
 enum TipProductID {
@@ -35,6 +36,7 @@ final class TipStore: ObservableObject {
     @Published var errorMessage: String?
 
     private var updatesTask: Task<Void, Never>?
+    private let log = Logger(subsystem: "com.watstudio.LightMeter", category: "TipStore")
 
     init() {
         updatesTask = Task { await listenForTransactions() }
@@ -58,25 +60,33 @@ final class TipStore: ObservableObject {
         loadState = .loading
         errorMessage = nil
         do {
-            let fetched = try await Product.products(for: TipProductID.all)
-            let ordered = TipProductID.all.compactMap { id in
-                fetched.first { $0.id == id }
+            var ordered = try await fetchOrderedProducts()
+            // StoreKit can briefly return [] before the sandbox catalog is ready.
+            if ordered.isEmpty {
+                try await Task.sleep(nanoseconds: 600_000_000)
+                ordered = try await fetchOrderedProducts()
             }
             products = ordered
             if ordered.isEmpty {
+                let missing = TipProductID.all
+                log.error("Tip products unavailable. Missing IDs: \(missing.joined(separator: ", "), privacy: .public). Attach the tip products to this app version in App Store Connect.")
                 loadState = .failed
             } else {
-                if !ordered.contains(where: { $0.id == selectedProductID }) {
-                    selectedProductID = TipProductID.tier2
-                    if !ordered.contains(where: { $0.id == selectedProductID }) {
-                        selectedProductID = ordered[min(1, ordered.count - 1)].id
-                    }
+                let missing = TipProductID.all.filter { id in
+                    !ordered.contains(where: { $0.id == id })
                 }
+                if !missing.isEmpty {
+                    log.warning("Partial tip catalog. Missing IDs: \(missing.joined(separator: ", "), privacy: .public)")
+                }
+                reconcileSelection(with: ordered)
                 loadState = .ready
             }
+        } catch is CancellationError {
+            // Sheet dismissed mid-load; leave state as-is.
         } catch {
             products = []
             loadState = .failed
+            log.error("Tip product load threw: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -106,12 +116,31 @@ final class TipStore: ObservableObject {
         } catch {
             purchasePhase = .idle
             errorMessage = String(localized: "tip.error.purchase")
+            log.error("Tip purchase failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
     func resetAfterThanks() {
         purchasePhase = .idle
         selectedProductID = TipProductID.tier2
+    }
+
+    private func fetchOrderedProducts() async throws -> [Product] {
+        let fetched = try await Product.products(for: TipProductID.all)
+        return TipProductID.all.compactMap { id in
+            fetched.first { $0.id == id }
+        }
+    }
+
+    private func reconcileSelection(with ordered: [Product]) {
+        if ordered.contains(where: { $0.id == selectedProductID }) {
+            return
+        }
+        if ordered.contains(where: { $0.id == TipProductID.tier2 }) {
+            selectedProductID = TipProductID.tier2
+        } else {
+            selectedProductID = ordered[min(1, ordered.count - 1)].id
+        }
     }
 
     private func checkVerified<T>(_ result: VerificationResult<T>) throws -> T {

@@ -11,6 +11,12 @@ struct ExposureSettings: Equatable {
     var shutter: Double // seconds
 }
 
+enum ExposureLimit: Equatable {
+    case withinRange
+    case tooDark
+    case tooBright
+}
+
 enum ExposureMath {
     /// Scene brightness at ISO 100 from a correctly exposed camera reading.
     static func ev100(aperture: Double, shutter: Double, iso: Double) -> Double {
@@ -20,9 +26,10 @@ enum ExposureMath {
     }
 
     /// Effective EV after photographer exposure compensation.
+    /// Film convention: + compensation means more exposure, so the working EV is lower.
     static func effectiveEV(measured: Double, compensation: Double) -> Double {
         guard measured.isFinite else { return .nan }
-        return measured + compensation
+        return measured - compensation
     }
 
     static func lux(fromEV100 ev: Double) -> Double {
@@ -54,6 +61,30 @@ enum ExposureMath {
             next.shutter = nearest(value, in: shutterStops)
         }
         return next
+    }
+
+    /// Whether the calculated stop falls outside the meter scale.
+    /// The UI still shows the nearest stop, and uses this to warn.
+    static func exposureLimit(ev100: Double, settings: ExposureSettings, mode: PriorityMode) -> ExposureLimit {
+        guard ev100.isFinite else { return .withinRange }
+        switch mode {
+        case .shutter:
+            let value = aperture(ev100: ev100, shutter: settings.shutter, iso: settings.iso)
+            guard value.isFinite, let widest = apertureStops.first, let smallest = apertureStops.last else {
+                return .withinRange
+            }
+            // Smaller f-number means a wider aperture. Below f/1, even wide open is not enough.
+            if value < widest { return .tooDark }
+            if value > smallest { return .tooBright }
+        case .aperture:
+            let value = shutter(ev100: ev100, aperture: settings.aperture, iso: settings.iso)
+            guard value.isFinite, let fastest = shutterStops.first, let slowest = shutterStops.last else {
+                return .withinRange
+            }
+            if value > slowest { return .tooDark }
+            if value < fastest { return .tooBright }
+        }
+        return .withinRange
     }
 
     static let isoStops: [Double] = [

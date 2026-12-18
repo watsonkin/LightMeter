@@ -146,10 +146,6 @@ ZH: 自愿打赏，支持测光表的持续开发。不会解锁任何功能。
 **默认选中 tier2（拜谢）**；**无「推荐」字样**。  
 点档位只改选中；点 **「确定」** 后才对选中档发起购买。
 
-**页脚**
-- EN: Payment is charged to your Apple ID.  
-- ZH: 费用将记入你的 Apple ID 账户。  
-
 ### 5.2 设置入口
 - EN: Support the developer  
 - ZH: 支持开发者  
