@@ -131,6 +131,13 @@ struct TipSheet: View {
                 .frame(maxWidth: .infinity)
                 .multilineTextAlignment(.center)
                 .padding(.top, 14)
+
+            Text(appVersionLabel)
+                .font(.system(size: 12, weight: .medium, design: .rounded))
+                .foregroundStyle(MeterTheme.muted.opacity(0.62))
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .padding(.top, 8)
         }
         .padding(.horizontal, 22)
         .padding(.top, 8)
@@ -169,6 +176,13 @@ struct TipSheet: View {
             .padding(.bottom, 24)
         }
         .padding(.horizontal, 22)
+    }
+
+    private var appVersionLabel: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
+        let format = String(localized: "tip.version")
+        return String(format: format, locale: .current, version, build)
     }
 
     private var tipDivider: some View {
