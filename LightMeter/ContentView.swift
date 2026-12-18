@@ -169,7 +169,7 @@ struct ContentView: View {
                 Image("Wordmark")
                     .resizable()
                     .scaledToFit()
-                    .frame(height: 22)
+                    .frame(height: 30)
                     .frame(minWidth: 44, minHeight: 44, alignment: .leading)
                     .contentShape(Rectangle())
             }
