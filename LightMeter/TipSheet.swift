@@ -25,9 +25,12 @@ struct TipSheet: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(MeterTheme.cream.opacity(0.85))
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                     .accessibilityLabel(Text("sheet.cancel"))
                 }
             }
@@ -74,11 +77,12 @@ struct TipSheet: View {
                             Text("tip.retry")
                                 .font(.system(size: 15, weight: .semibold, design: .rounded))
                                 .foregroundStyle(MeterTheme.ink)
-                                .padding(.horizontal, 18)
-                                .padding(.vertical, 10)
+                                .padding(.horizontal, 20)
+                                .frame(minHeight: 44)
                                 .background(
                                     Capsule(style: .continuous).fill(MeterTheme.amber)
                                 )
+                                .contentShape(Capsule())
                         }
                         .buttonStyle(.plain)
                     }
@@ -121,6 +125,7 @@ struct TipSheet: View {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .fill(store.canConfirm ? MeterTheme.amber : MeterTheme.amber.opacity(0.35))
                 )
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .disabled(!store.canConfirm)
@@ -164,6 +169,7 @@ struct TipSheet: View {
                         RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .fill(MeterTheme.amber)
                     )
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .padding(.bottom, 24)
@@ -222,7 +228,7 @@ struct TipSheet: View {
                     .foregroundStyle(selected ? MeterTheme.ink : MeterTheme.cream)
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 16)
+            .frame(minHeight: 56)
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(selected ? MeterTheme.amber : Color.white.opacity(0.08))
@@ -234,6 +240,7 @@ struct TipSheet: View {
                             )
                     )
             )
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(store.purchasePhase == .purchasing)

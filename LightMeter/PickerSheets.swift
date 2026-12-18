@@ -55,23 +55,27 @@ struct ISOPickerSheet: View {
                 Spacer(minLength: 0)
 
                 HStack(spacing: 12) {
-                    Button("sheet.cancel") { dismiss() }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(Color.white.opacity(0.1))
-                        )
+                    Button { dismiss() } label: {
+                        Text("sheet.cancel")
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .fill(Color.white.opacity(0.1))
+                            )
+                            .contentShape(Rectangle())
+                    }
 
-                    Button("sheet.confirm") { confirm() }
-                        .fontWeight(.semibold)
-                        .foregroundStyle(MeterTheme.ink)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(MeterTheme.amber)
-                        )
+                    Button { confirm() } label: {
+                        Text("sheet.confirm")
+                            .fontWeight(.semibold)
+                            .foregroundStyle(MeterTheme.ink)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .fill(MeterTheme.amber)
+                            )
+                            .contentShape(Rectangle())
+                    }
                 }
                 .buttonStyle(.plain)
             }
@@ -143,26 +147,30 @@ struct CompensationPickerSheet: View {
                 Spacer(minLength: 0)
 
                 HStack(spacing: 12) {
-                    Button("sheet.cancel") { dismiss() }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(Color.white.opacity(0.1))
-                        )
+                    Button { dismiss() } label: {
+                        Text("sheet.cancel")
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .fill(Color.white.opacity(0.1))
+                            )
+                            .contentShape(Rectangle())
+                    }
 
-                    Button("sheet.confirm") {
+                    Button {
                         onConfirm(stops[selectedIndex])
                         dismiss()
+                    } label: {
+                        Text("sheet.confirm")
+                            .fontWeight(.semibold)
+                            .foregroundStyle(MeterTheme.ink)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .fill(MeterTheme.amber)
+                            )
+                            .contentShape(Rectangle())
                     }
-                    .fontWeight(.semibold)
-                    .foregroundStyle(MeterTheme.ink)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(MeterTheme.amber)
-                    )
                 }
                 .buttonStyle(.plain)
             }
@@ -264,23 +272,27 @@ private func valuePickerSheet(
             Spacer(minLength: 0)
 
             HStack(spacing: 12) {
-                Button("sheet.cancel", action: onCancel)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Color.white.opacity(0.1))
-                    )
+                Button(action: onCancel) {
+                    Text("sheet.cancel")
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(Color.white.opacity(0.1))
+                        )
+                        .contentShape(Rectangle())
+                }
 
-                Button("sheet.confirm", action: onConfirm)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(MeterTheme.ink)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(MeterTheme.amber)
-                    )
+                Button(action: onConfirm) {
+                    Text("sheet.confirm")
+                        .fontWeight(.semibold)
+                        .foregroundStyle(MeterTheme.ink)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(MeterTheme.amber)
+                        )
+                        .contentShape(Rectangle())
+                }
             }
             .buttonStyle(.plain)
         }

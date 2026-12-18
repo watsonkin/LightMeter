@@ -188,15 +188,16 @@ struct ContentView: View {
                 sheet = .compensation
             } label: {
                 Text(ExposureMath.formatCompensation(compensation))
-                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                    .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(MeterTheme.cream)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
+                    .padding(.horizontal, 12)
+                    .frame(minWidth: 56, minHeight: 44)
                     .background(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .fill(Color.white.opacity(0.12))
                     )
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
 
@@ -205,18 +206,19 @@ struct ContentView: View {
             } label: {
                 HStack(spacing: 4) {
                     Text(ExposureMath.formatISO(settings.iso))
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .monospacedDigit()
                     Image(systemName: "chevron.down")
-                        .font(.system(size: 10, weight: .bold))
+                        .font(.system(size: 11, weight: .bold))
                 }
                 .foregroundStyle(MeterTheme.cream)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
+                .padding(.horizontal, 12)
+                .frame(minWidth: 72, minHeight: 44)
                 .background(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .fill(Color.white.opacity(0.12))
                 )
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }
@@ -242,14 +244,15 @@ struct ContentView: View {
                     persist()
                 } label: {
                     Text(ZoomCapability.format(zoom))
-                        .font(.system(size: isSelected ? 15 : 13, weight: .bold, design: .rounded))
+                        .font(.system(size: isSelected ? 15 : 14, weight: .bold, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(isSelected ? MeterTheme.ink : MeterTheme.cream)
-                        .frame(width: isSelected ? 44 : 36, height: isSelected ? 44 : 36)
+                        .frame(width: 44, height: 44)
                         .background(
                             Circle()
                                 .fill(isSelected ? MeterTheme.amber : Color.white.opacity(0.14))
                         )
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
             }
@@ -327,8 +330,8 @@ struct ContentView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .padding(.vertical, 12)
             .padding(.horizontal, 8)
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -341,6 +344,7 @@ struct ContentView: View {
                             )
                     )
             )
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
